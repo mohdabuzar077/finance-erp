@@ -1,0 +1,28 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates both services.
+services:
+  - type: web
+    name: backend
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_AUTH_USERNAME
+        value: admin
+      - key: APP_AUTH_PASSWORD
+        sync: false   # you'll be prompted to enter it
+
+  - type: web
+    name: frontend
+    runtime: docker
+    dockerContext: ./frontend
+    dockerfilePath: ./frontend/Dockerfile
+    envVars:
+      - key: BACKEND_HOSTPORT
+        fromService:
+          type: web
+          name: backend
+          property: hostport

@@ -11,6 +11,8 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
+    environment:
+      BACKEND_HOSTPORT: backend:8080
     depends_on:
       - backend
     ports:
